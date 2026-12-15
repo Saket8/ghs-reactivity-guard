@@ -1,0 +1,44 @@
+{
+  "name": "ghs-reactivity-guard",
+  "version": "1.0.0",
+  "description": "Zero-dependency ES2022 library, CLI, and static web verifier for EPA 40 CFR 264 Appendix V chemical reactivity, UN GHS H2xx physical hazards, Peroxide Group A/B/C shelf-life limits, DSATUR cabinet partitioning, and RCRA waste-carboy splitting.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Saket8",
+  "homepage": "https://saket8.github.io/ghs-reactivity-guard/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Saket8/ghs-reactivity-guard.git"
+  },
+  "keywords": [
+    "chemistry",
+    "ghs",
+    "epa",
+    "rcra",
+    "peroxide",
+    "reactivity",
+    "lab-safety",
+    "dsatur",
+    "ehs"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "ghs-reactivity-guard": "./bin/cli.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin/",
+    "data/",
+    "src/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "sync": "node scripts/sync-artifacts.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

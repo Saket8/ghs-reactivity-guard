@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ghs-reactivity-guard: zero-dependency EPA 40 CFR 264 Appendix V, UN GHS H2xx, Peroxide Group A/B/C, and DSATUR chemical compatibility web checker.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>ghs-reactivity-guard — EPA 40 CFR 264 App V, GHS &amp; Peroxide Web Checker</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main workspace</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">Apache-2.0 Open-Source Community Tool • Zero Dependencies • 100% Browser-Local</p>
+        <h1>ghs-reactivity-guard</h1>
+        <p class="subtitle">
+          Deterministic chemical compatibility matrix (<strong>EPA 40 CFR Part 264 Appendix V</strong> &amp; <strong>UN GHS H2xx</strong>),
+          <strong>Peroxide Group A/B/C</strong> shelf-life evaluator, fail-closed unknown quarantine,
+          <strong>DSATUR</strong> cabinet solver, and <strong>RCRA</strong> waste-carboy splitter.
+        </p>
+      </div>
+      <div class="header-meta">
+        <span class="meta-pill" id="dataset-badge">Loading dataset…</span>
+        <a class="repo-link" href="https://github.com/Saket8/ghs-reactivity-guard" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-grid">
+    <section class="card notice-banner" aria-label="Regulatory disclaimer">
+      <strong>Safety Notice:</strong> Decision-support verification tool only. Unknown chemicals, compound mixtures, and undated peroxides fail closed to <code>QUARANTINE</code>. Final storage, handling, and RCRA manifesting require certified PI / EHS Officer sign-off and official manufacturer SDS review.
+    </section>
+
+    <section class="card" aria-labelledby="resolver-heading">
+      <div class="section-head">
+        <h2 id="resolver-heading">1. Fail-Closed Chemical Normalizer &amp; CAS Lookup</h2>
+        <span class="badge badge-neutral">Exact Token + CAS Only</span>
+      </div>
+      <form id="resolve-form" class="resolve-form">
+        <label class="field-label" for="chemical-input">Chemical name, synonym, or CAS Registry Number</label>
+        <div class="input-row">
+          <input id="chemical-input" name="chemical" type="text" autocomplete="off" placeholder="e.g., Nitric Acid 70%, 67-64-1, Nitric Acid + Acetone, acid, Mystery Vial X">
+          <button type="submit" class="btn btn-primary">Resolve Chemical</button>
+        </div>
+      </form>
+      <div class="chip-row" aria-label="Quick test examples">
+        <span class="chip-label">Try:</span>
+        <button type="button" class="btn-chip" data-sample="Nitric Acid 70%">Nitric Acid 70%</button>
+        <button type="button" class="btn-chip" data-sample="108-20-3">108-20-3 (Isopropyl Ether)</button>
+        <button type="button" class="btn-chip" data-sample="Nitric Acid + Acetone">Nitric Acid + Acetone (Mixture)</button>
+        <button type="button" class="btn-chip" data-sample="acid">acid (Partial Substring)</button>
+        <button type="button" class="btn-chip" data-sample="Mystery Vial X">Mystery Vial X (Unknown)</button>
+      </div>
+      <div id="resolve-output" class="resolve-output" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="audit-heading">
+      <div class="section-head">
+        <h2 id="audit-heading">2. Bench Audit, DSATUR Partition &amp; RCRA Waste Simulator</h2>
+        <div class="preset-actions">
+          <button type="button" class="btn btn-secondary" id="preset-demo-btn">Load 10-Container Demo</button>
+          <button type="button" class="btn btn-secondary" id="preset-peroxide-btn">Load Peroxide A/B/C</button>
+          <button type="button" class="btn btn-secondary" id="preset-overconstrained-btn">Load 4-Clique Fail-Closed</button>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="control-group">
+          <label class="field-label" for="reference-date">Reference Audit Date (<code>now</code>)</label>
+          <input id="reference-date" type="date" value="2026-12-14">
+        </div>
+        <label class="checkbox-label" for="strict-6m-toggle">
+          <input id="strict-6m-toggle" type="checkbox">
+          <span>Enforce strict 6-month disposal on Peroxide Group B</span>
+        </label>
+        <button type="button" class="btn btn-primary" id="run-audit-btn">Run Full Safety &amp; DSATUR Audit</button>
+      </div>
+
+      <label class="field-label" for="workspace-json">Workspace Inventory JSON (containers array or <code>{"containers", "cabinets"}</code>)</label>
+      <textarea id="workspace-json" class="json-editor" rows="12" spellcheck="false"></textarea>
+      <p id="audit-error" class="error-banner" role="alert" hidden></p>
+    </section>
+
+    <section id="results-section" class="results-stack" aria-live="polite" hidden>
+      <section class="card" aria-labelledby="summary-heading">
+        <div class="section-head">
+          <h2 id="summary-heading">3. Workspace Audit Summary</h2>
+          <span id="overall-status-badge" class="badge"></span>
+        </div>
+        <div id="summary-metrics" class="metrics-grid"></div>
+        <div id="conflicts-panel" class="sub-panel"></div>
+        <div id="peroxide-panel" class="sub-panel"></div>
+        <div id="quarantine-panel" class="sub-panel"></div>
+      </section>
+
+      <section class="card" aria-labelledby="matrix-heading">
+        <div class="section-head">
+          <h2 id="matrix-heading">4. Interactive Pairwise Reactivity Matrix</h2>
+          <span class="badge badge-neutral">Symmetric 41-Class EPA / GHS Check</span>
+        </div>
+        <p class="helper-text">Every container pair across the bench is checked symmetrically regardless of cabinet. Unknown or mixture containers remain isolated in QUARANTINE and never report as compatible.</p>
+        <div id="matrix-detail" class="notice-banner matrix-detail" aria-live="polite">Click or select any matrix cell to inspect the EPA 40 CFR 264 Appendix V compatibility rule and hazard basis.</div>
+        <div id="matrix-wrapper" class="table-scroll"></div>
+      </section>
+
+      <section class="card" aria-labelledby="dsatur-heading">
+        <div class="section-head">
+          <h2 id="dsatur-heading">5. Constrained DSATUR Cabinet Partition</h2>
+          <span id="dsatur-status-badge" class="badge"></span>
+        </div>
+        <div id="dsatur-output"></div>
+      </section>
+
+      <section class="card" aria-labelledby="waste-heading">
+        <div class="section-head">
+          <h2 id="waste-heading">6. RCRA Carboy Segregation &amp; Surcharge Estimator</h2>
+          <span id="waste-status-badge" class="badge"></span>
+        </div>
+        <div id="waste-output"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        <strong>ghs-reactivity-guard</strong> v1.0.0 • Apache-2.0 • Citations: U.S. EPA 40 CFR 264 Appendix V, EPA RCRA 40 CFR 261, UN GHS Rev. 10, Prudent Practices in the Laboratory.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

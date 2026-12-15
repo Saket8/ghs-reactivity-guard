@@ -1,0 +1,115 @@
+{
+  "version": "1.0.0",
+  "source": "U.S. EPA RCRA 40 CFR Part 261 Subparts C & D (Characteristic D001-D003 & Listed F002-F003 Solvent Streams)",
+  "mixedSurchargeUsd": 1200,
+  "compliantSplitSurchargeUsd": 0,
+  "streamDefinitions": [
+    {
+      "streamId": "F002_HALOGENATED",
+      "label": "Carboy A — Halogenated Organic Solvents (F002)",
+      "rcraCodes": ["F002"],
+      "allowStandardCarboy": true,
+      "description": "Chlorinated/brominated spent solvents (chloroform, dichloromethane, carbon tetrachloride, trichloroethylene). Must remain segregated from F003 non-halogenated organics, strong bases, and oxidizers."
+    },
+    {
+      "streamId": "F003_NON_HALOGENATED",
+      "label": "Carboy B — Non-Halogenated Flammable Solvents (F003 / D001)",
+      "rcraCodes": ["F003", "D001"],
+      "allowStandardCarboy": true,
+      "description": "Non-halogenated ignitable solvents (acetone, methanol, ethanol, ethyl acetate, hexane, toluene, acetonitrile). Mixing trace F002 into F003 triggers a $1,200 mixed-halogenated rejection surcharge."
+    },
+    {
+      "streamId": "D002_ACID_AQUEOUS",
+      "label": "Carboy C — Corrosive Inorganic/Organic Acids (D002 Acid)",
+      "rcraCodes": ["D002"],
+      "allowStandardCarboy": true,
+      "description": "Aqueous corrosive mineral/organic acids (pH <= 2). Must remain segregated from D002 alkaline bases, oxidizers, cyanides, and sulfides."
+    },
+    {
+      "streamId": "D002_BASE_AQUEOUS",
+      "label": "Carboy D — Corrosive Alkaline Caustics (D002 Base)",
+      "rcraCodes": ["D002"],
+      "allowStandardCarboy": true,
+      "description": "Aqueous corrosive caustics and carbonates (pH >= 12.5). Must remain segregated from acids and halogenated organics."
+    },
+    {
+      "streamId": "D001_OXIDIZER",
+      "label": "Lab-Pack Oxidizer Stream (D001 / D002 Oxidizing)",
+      "rcraCodes": ["D001", "D002"],
+      "allowStandardCarboy": false,
+      "description": "Strong oxidizers and oxidizing acids (nitric acid, perchloric acid, H2O2 30%, permanganates, chromates). Must never enter organic solvent carboys."
+    },
+    {
+      "streamId": "D003_REACTIVE_LAB_PACK",
+      "label": "Isolated Reactive / Peroxide / Cyanide Lab-Pack (D003)",
+      "rcraCodes": ["D003"],
+      "allowStandardCarboy": false,
+      "description": "Water-reactives, cyanides, sulfides, azides, pyrophorics, and expired or unstabilized peroxides. Requires isolated EHS lab-pack stabilization."
+    },
+    {
+      "streamId": "QUARANTINE_UNKNOWN_LAB_PACK",
+      "label": "Fail-Closed Unknown Chemical Quarantine Lab-Pack",
+      "rcraCodes": [],
+      "allowStandardCarboy": false,
+      "description": "Unidentified, mixed-label, or unverified-age peroxide chemicals held fail-closed for EHS characterization before hauler acceptance."
+    }
+  ],
+  "incompatibilityRules": [
+    {
+      "code": "MIXED_HALOGENATED_F002_AND_NON_HALOGENATED_F003",
+      "streams": ["F002_HALOGENATED", "F003_NON_HALOGENATED"],
+      "surchargeUsd": 1200,
+      "severity": "CRITICAL",
+      "explanation": "Mixing listed F002 halogenated solvents with F003 non-halogenated solvents contaminates the entire fuel-blending stream, triggering a $1,200 mixed-solvent rejection surcharge."
+    },
+    {
+      "code": "OXIDIZER_MIXED_WITH_ORGANIC_SOLVENTS",
+      "streams": ["D001_OXIDIZER", "F003_NON_HALOGENATED"],
+      "surchargeUsd": 1200,
+      "severity": "CRITICAL",
+      "explanation": "Mixing D001 oxidizers or oxidizing acids with flammable organic solvents risks spontaneous carboy fire or explosion."
+    },
+    {
+      "code": "OXIDIZER_MIXED_WITH_HALOGENATED_SOLVENTS",
+      "streams": ["D001_OXIDIZER", "F002_HALOGENATED"],
+      "surchargeUsd": 1200,
+      "severity": "CRITICAL",
+      "explanation": "Mixing strong oxidizers with halogenated solvents liberates toxic phosgene/chlorine gas and heat."
+    },
+    {
+      "code": "CORROSIVE_ACID_MIXED_WITH_BASE",
+      "streams": ["D002_ACID_AQUEOUS", "D002_BASE_AQUEOUS"],
+      "surchargeUsd": 1200,
+      "severity": "CRITICAL",
+      "explanation": "Combining D002 acids with D002 bases generates violent exothermic heat and gas evolution inside sealed carboys."
+    },
+    {
+      "code": "ACID_MIXED_WITH_ORGANIC_SOLVENTS",
+      "streams": ["D002_ACID_AQUEOUS", "F003_NON_HALOGENATED"],
+      "surchargeUsd": 1200,
+      "severity": "CRITICAL",
+      "explanation": "Strong acids mixed with flammable solvents cause exothermic reactions, polymerization, and vapor ignition."
+    },
+    {
+      "code": "BASE_MIXED_WITH_HALOGENATED_SOLVENTS",
+      "streams": ["D002_BASE_AQUEOUS", "F002_HALOGENATED"],
+      "surchargeUsd": 1200,
+      "severity": "CRITICAL",
+      "explanation": "Strong bases react exothermically with halogenated solvents (chloroform/DCM) to generate toxic gases and carbene heat."
+    },
+    {
+      "code": "REACTIVE_D003_CONTAMINATION",
+      "streams": ["D003_REACTIVE_LAB_PACK", "*"],
+      "surchargeUsd": 1200,
+      "severity": "CRITICAL",
+      "explanation": "RCRA D003 reactives (cyanides, sulfides, alkali metals, hydrides, azides, expired peroxides) cannot be commingled in any standard carboy."
+    },
+    {
+      "code": "UNKNOWN_OR_UNSTABLE_WASTE_QUARANTINE",
+      "streams": ["QUARANTINE_UNKNOWN_LAB_PACK", "*"],
+      "surchargeUsd": 1200,
+      "severity": "CRITICAL",
+      "explanation": "Unidentified or unverified-age peroxide reagents fail closed into Quarantine Lab-Pack until EHS testing is completed."
+    }
+  ]
+}
